@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>情報管理リスク診断 | 沖縄観光事業者のための実践AI活用講座</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="roi-page">
+  <header class="site-header">
+    <div class="container">
+      <h1>情報管理リスク診断</h1>
+      <p>沖縄の観光事業者が、一般的な外部生成AIに情報を入力できるかを確認するための目安です。利用目的、加工の状況、責任者の承認、サービスの条件によって判断は変わります。</p>
+      <p>教材独自のルール v1.0 による診断です。法律相談には対応せず、法令や契約への適合を保証しません。</p>
+      <p>回答はブラウザー内で処理し、外部送信や永続保存は行いません。ページを開くと静的ファイルへの通常のアクセスが発生し、ブラウザーや端末の設定によって操作状態が復元される場合があります。</p>
+    </div>
+  </header>
+  <main class="container">
+    <p id="startup-message">診断を開始できない場合は、JavaScriptの設定を確認してページを再読み込みしてください。</p>
+    <section class="roi-panel" aria-labelledby="input-heading" id="diagnosis" hidden>
+      <h2 id="input-heading">診断項目</h2>
+      <p>
+        <label for="category">情報の種類</label>
+        <select id="category" required autocomplete="off" aria-describedby="input-errors">
+          <option value="">未選択</option>
+          <option value="reservation">名簿・実予約・決済・認証</option>
+          <option value="photo">写真・動画</option>
+          <option value="review">口コミ・問い合わせの要約</option>
+          <option value="sales">売上等の集計・内部情報</option>
+          <option value="public">公開情報・自社の非機密メモ</option>
+        </select>
+      </p>
+      <p>宿泊者名簿、実予約、決済・カード情報、認証情報は「名簿・実予約・決済・認証」を選んでください。「公開情報・自社の非機密メモ」には、公開済みの案内や自社保有の非機密企画メモが該当します。</p>
+      <fieldset aria-describedby="input-errors">
+        <legend>情報の内容と確認状況</legend>
+        <p>
+          <label for="I1">個人・予約・スタッフを特定できる情報、認証・決済情報が含まれますか</label>
+          <select id="I1" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="yes">はい</option>
+            <option value="no">いいえ</option>
+            <option value="unknown">不明</option>
+          </select>
+        </p>
+        <p>
+          <label for="I2">機密・非公開情報、第三者の秘密が含まれますか</label>
+          <select id="I2" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="yes">はい</option>
+            <option value="no">いいえ</option>
+            <option value="unknown">不明</option>
+          </select>
+        </p>
+        <p id="photo-question" hidden>
+          <label for="I3">顔・位置・EXIFなどから個人を特定できますか</label>
+          <select id="I3" autocomplete="off" disabled>
+            <option value="">未回答</option>
+            <option value="yes">はい</option>
+            <option value="no">いいえ</option>
+            <option value="unknown">不明</option>
+          </select>
+        </p>
+        <p id="photo-na">写真・動画の個人特定に関する質問は対象外です。</p>
+        <p>
+          <label for="I4">利用目的と公開・利用権限、必要な許諾を確認しましたか</label>
+          <select id="I4" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="yes">はい</option>
+            <option value="no">いいえ</option>
+            <option value="unknown">不明</option>
+          </select>
+        </p>
+        <p>
+          <label for="I5">AIサービスの契約、学習利用、保存・削除、委託先、権限管理を確認しましたか</label>
+          <select id="I5" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="yes">はい</option>
+            <option value="no">いいえ</option>
+            <option value="unknown">不明</option>
+          </select>
+        </p>
+        <p>
+          <label for="I6">必要な匿名化・集計・メタデータ除去と、再特定リスクの確認が済んでいますか</label>
+          <small id="processing-note">加工が不要な公開情報は、不要であることを確認したら「はい」を選んでください。</small>
+          <select id="I6" autocomplete="off" aria-describedby="processing-note">
+            <option value="">未回答</option>
+            <option value="yes">はい</option>
+            <option value="no">いいえ</option>
+            <option value="unknown">不明</option>
+          </select>
+        </p>
+        <p>
+          <label for="I7">責任者が利用を承認し、出力を人が確認しますか</label>
+          <select id="I7" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="yes">はい</option>
+            <option value="no">いいえ</option>
+            <option value="unknown">不明</option>
+          </select>
+        </p>
+      </fieldset>
+      <p class="roi-actions">
+        <button type="button" id="assess">判定する</button>
+        <button type="button" id="reset">リセット</button>
+      </p>
+      <p id="input-errors" role="alert"></p>
+    </section>
+    <section class="guidance" id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p id="result-message"></p>
+      <ul id="risk-details" hidden></ul>
+      <p id="alternatives" hidden>代替案として、公開FAQや架空の例を使う、個人が特定できない集計を使う、元データを手元で処理する方法があります。</p>
+      <p>個人情報や機密情報は外部生成AIに入力しないでください。</p>
+    </section>
+    <p role="status" id="status"></p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>対応記事「宿泊者名簿や写真はAIに入れていい？ 観光業の情報管理入門」</p>
+      <a href="../../index.html">ツール一覧に戻る</a>
+    </div>
+  </footer>
+</body>
+</html>

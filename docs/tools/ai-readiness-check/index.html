@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI導入準備度診断</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>AI導入準備度診断</h1>
+      <p>沖縄の小規模な宿泊施設向けに、AIの試行前に整える情報と手順を確認します。</p>
+      <p>教材独自の目安（採点ルール v1.0）です。公的な評価基準ではなく、試行の許可や成果、法令適合・安全性を保証するものでもありません。</p>
+    </div>
+  </header>
+  <main class="container">
+    <section aria-labelledby="questions-heading">
+      <h2 id="questions-heading">情報と手順の整備状況</h2>
+      <p id="answer-help">各設問で整備状況を選んでください。実際の施設情報、情報台帳、内部マニュアル、予約・顧客・スタッフ情報は入力しないでください。</p>
+      <p>回答はブラウザー内で採点し、外部送信や永続保存を行いません。ページ表示には通常の静的ファイルの取得が伴い、ブラウザーや端末が表示状態を復元する場合があります。</p>
+      <p id="availability">診断にはJavaScriptが必要です。操作できない場合は、JavaScriptの設定を確認してページを再読み込みしてください。</p>
+      <fieldset id="answers" aria-describedby="answer-help" disabled>
+        <legend>全10問</legend>
+        <h3>料金・プラン</h3>
+        <p>
+          <label for="R1">R1 公開料金・プランを一覧で確認できる</label><br>
+          <select id="R1" name="R1" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <p>
+          <label for="R2">R2 最新版・更新担当・適用期間が明確</label><br>
+          <select id="R2" name="R2" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <h3>施設・アクセス</h3>
+        <p>
+          <label for="R3">R3 設備・営業時間・アクセスの案内が整っている</label><br>
+          <select id="R3" name="R3" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <p>
+          <label for="R4">R4 案内の正確性・最新版を担当者が確認している</label><br>
+          <select id="R4" name="R4" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <h3>予約・キャンセル</h3>
+        <p>
+          <label for="R5">R5 公開可能な規定・例外時の判断者が明確</label><br>
+          <select id="R5" name="R5" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <p>
+          <label for="R6">R6 契約・料金回答を人が確認する手順がある</label><br>
+          <select id="R6" name="R6" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <h3>業務マニュアル</h3>
+        <p>
+          <label for="R7">R7 定型業務の手順・担当・確認者が明確</label><br>
+          <select id="R7" name="R7" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <p>
+          <label for="R8">R8 情報の公開可否・AI参照可否・アクセス権が管理される</label><br>
+          <select id="R8" name="R8" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <h3>FAQ・問い合わせ</h3>
+        <p>
+          <label for="R9">R9 個人情報を含まない公開FAQが整理されている</label><br>
+          <select id="R9" name="R9" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <p>
+          <label for="R10">R10 FAQの更新責任者と確認頻度が明確</label><br>
+          <select id="R10" name="R10" autocomplete="off">
+            <option value="">未回答</option>
+            <option value="0">未整備（0）</option>
+            <option value="1">一部整備・更新が不十分（1）</option>
+            <option value="2">整備済み・最新・確認済み（2）</option>
+          </select>
+        </p>
+        <p>
+          <button type="button" id="calculate">診断する</button>
+          <button type="button" id="reset">リセット</button>
+        </p>
+      </fieldset>
+      <p id="feedback" role="status"></p>
+    </section>
+    <section id="results" class="guidance" aria-labelledby="results-heading" hidden>
+      <h2 id="results-heading" tabindex="-1">診断結果</h2>
+      <p id="judgment"></p>
+      <h3>分類別得点</h3>
+      <ul id="category-scores"></ul>
+      <h3>改善提案</h3>
+      <p id="no-improvements" hidden>改善項目はありません。</p>
+      <ol id="improvements"></ol>
+      <p>満点でも、情報の正確さ・公開可否とAIの回答品質を継続して確認してください。試行を検討する場合は、公開情報だけを使う1業務を選び、契約や料金に関わる回答は人が確認してください。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>対応記事「AI導入はまだ早い？ 沖縄の小さな宿がまず整えるべき5つの情報」</p>
+      <a href="../../index.html">ツール一覧へ戻る</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI導入効果・月次ROIシミュレーター</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body class="roi-page">
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav" aria-label="サイト"><a href="../../">トップページに戻る</a></nav>
+      <h1>AI導入効果・月次ROIシミュレーター</h1>
+    </div>
+  </header>
+  <main class="container">
+    <p id="startup">計算機能を読み込めない場合は、JavaScriptを有効にしてページを再読み込みしてください。</p>
+    <section class="roi-panel" aria-labelledby="input-title">
+      <h2 id="input-title">試算の入力</h2>
+      <p id="input-help">半角数字で入力してください。件数は整数、その他は小数第2位まで入力できます。</p>
+      <p id="outsourcing-help">人件費換算効果と重複する費用は外注費削減額に含めないでください。</p>
+      <fieldset id="inputs" disabled>
+        <legend>月次試算の6項目</legend>
+        <div class="roi-grid">
+          <div class="roi-field">
+            <label for="beforeMinutes">導入前の作業時間（分／件）</label>
+            <input id="beforeMinutes" type="text" inputmode="decimal" value="30" autocomplete="off" aria-describedby="input-help beforeMinutes-help">
+            <small id="beforeMinutes-help">0〜10,080</small>
+          </div>
+          <div class="roi-field">
+            <label for="afterMinutes">導入後の作業時間（分／件）</label>
+            <input id="afterMinutes" type="text" inputmode="decimal" value="12" autocomplete="off" aria-describedby="input-help afterMinutes-help">
+            <small id="afterMinutes-help">0〜10,080</small>
+          </div>
+          <div class="roi-field">
+            <label for="monthlyCount">月間処理件数（件／月）</label>
+            <input id="monthlyCount" type="text" inputmode="numeric" value="40" autocomplete="off" aria-describedby="input-help monthlyCount-help">
+            <small id="monthlyCount-help">0〜100,000</small>
+          </div>
+          <div class="roi-field">
+            <label for="hourlyRate">時給（円／時間）</label>
+            <input id="hourlyRate" type="text" inputmode="decimal" value="1500" autocomplete="off" aria-describedby="input-help hourlyRate-help">
+            <small id="hourlyRate-help">0〜100,000</small>
+          </div>
+          <div class="roi-field">
+            <label for="monthlyAiCost">月間AI運用費用（円／月）</label>
+            <input id="monthlyAiCost" type="text" inputmode="decimal" value="3000" autocomplete="off" aria-describedby="input-help monthlyAiCost-help">
+            <small id="monthlyAiCost-help">0〜100,000,000</small>
+          </div>
+          <div class="roi-field">
+            <label for="monthlyOutsourcingSavings">月間外注費削減額（円／月）</label>
+            <input id="monthlyOutsourcingSavings" type="text" inputmode="decimal" value="0" autocomplete="off" aria-describedby="input-help monthlyOutsourcingSavings-help outsourcing-help">
+            <small id="monthlyOutsourcingSavings-help">0〜100,000,000</small>
+          </div>
+        </div>
+      </fieldset>
+      <div class="roi-actions">
+        <button id="reset" type="button" disabled>記入例に戻す</button>
+      </div>
+      <p id="input-errors" role="alert"></p>
+    </section>
+
+    <section class="roi-panel" aria-labelledby="result-title">
+      <h2 id="result-title">試算結果</h2>
+      <dl class="roi-grid roi-results" id="results" hidden>
+        <div class="roi-result roi-comparison">
+          <dt id="beforeMonthlyHours-label">導入前の月間作業時間</dt>
+          <dd id="beforeMonthlyHours"></dd>
+          <dd><progress id="beforeMonthlyHours-bar" max="100" value="0" aria-labelledby="beforeMonthlyHours-label"></progress></dd>
+        </div>
+        <div class="roi-result roi-comparison">
+          <dt id="afterMonthlyHours-label">導入後の月間作業時間</dt>
+          <dd id="afterMonthlyHours"></dd>
+          <dd><progress id="afterMonthlyHours-bar" max="100" value="0" aria-labelledby="afterMonthlyHours-label"></progress></dd>
+        </div>
+        <div class="roi-result">
+          <dt id="savedMonthlyHours-label">月間削減時間</dt>
+          <dd id="savedMonthlyHours"></dd>
+        </div>
+        <div class="roi-result">
+          <dt id="timeReductionPercent-label">作業時間削減率</dt>
+          <dd id="timeReductionPercent"></dd>
+        </div>
+        <div class="roi-result">
+          <dt id="laborSavings-label">月間人件費換算効果</dt>
+          <dd id="laborSavings"></dd>
+        </div>
+        <div class="roi-result">
+          <dt id="monthlyBenefit-label">月間効果額</dt>
+          <dd id="monthlyBenefit"></dd>
+        </div>
+        <div class="roi-result">
+          <dt id="netBenefit-label">費用差引後の換算効果</dt>
+          <dd id="netBenefit"></dd>
+        </div>
+        <div class="roi-result">
+          <dt id="monthlyRoiPercent-label">月次ROI</dt>
+          <dd id="monthlyRoiPercent"></dd>
+        </div>
+      </dl>
+      <div class="roi-actions">
+        <button id="copy" type="button" disabled>計算結果をコピー</button>
+      </div>
+      <p id="copy-status" role="status"></p>
+      <div id="manual-copy" hidden>
+        <label for="copy-text">手動コピー用の結果</label>
+        <textarea id="copy-text" rows="8" readonly></textarea>
+      </div>
+      <p class="roi-note">人件費換算による試算であり、実際の利益増加額を示すものではありません。AIの指示・確認・修正時間を含めた実測値で比較し、顧客対応品質、安全性、スタッフの負担も別途評価してください。入力値はこのブラウザ内で計算し、サイトから外部に送信・保存しません。</p>
+      <p>ページ閲覧時は通常の静的HTTPアクセスが発生します。アクセスログやブラウザ・拡張機能・端末による記録や復元はサイトの管理外です。</p>
+    </section>
+
+    <section class="guidance" aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">品質・安全性と運用判断</h2>
+      <p>ROIとあわせて品質・安全性を確認し、次の条件を判断の参考にしてください。</p>
+      <table>
+        <thead><tr><th scope="col">判断</th><th scope="col">条件の例</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">継続</th><td>品質を維持でき、時間削減と費用対効果が妥当</td></tr>
+          <tr><th scope="row">改善</th><td>時短効果はあるが確認・修正負荷が高い</td></tr>
+          <tr><th scope="row">拡大</th><td>安定した効果を確認でき、品質も維持</td></tr>
+          <tr><th scope="row">中止</th><td>品質や安全性に問題がある、費用が見合わない</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

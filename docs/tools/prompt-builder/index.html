@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>プロンプト生成（無料骨格） | 沖縄観光事業者のための実践AI活用講座</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>プロンプト生成（無料骨格）</h1>
+      <p>沖縄の観光事業者向けに、選択した条件から生成AIへの依頼文の骨格を作ります。</p>
+      <p>教材ルール v1.0。危機情報、アレルギー判断、個別予約への回答、スタッフの個人情報、契約判断には使用できません。</p>
+      <p>このページに個別情報を入力しないでください。コピー後に参照情報を補う場合は、公開済みの情報だけを使ってください。作成物は担当者が確認してから使用してください。</p>
+    </div>
+  </header>
+  <main class="container roi-page">
+    <p id="startup">利用できない場合は、JavaScriptの設定を確認してページを再読み込みしてください。</p>
+    <section id="builder" aria-labelledby="builder-heading" hidden>
+      <h2 id="builder-heading">条件を選ぶ</h2>
+      <fieldset aria-describedby="input-error">
+        <legend>プロンプトの条件（全項目必須）</legend>
+        <p><label for="industry">業種</label>
+          <select id="industry" autocomplete="off" aria-describedby="input-error">
+            <option value="">選択してください</option>
+            <option value="lodging">宿泊</option>
+            <option value="restaurant">飲食</option>
+            <option value="experience">体験</option>
+            <option value="other">その他観光</option>
+          </select>
+        </p>
+        <p><label for="purpose">目的</label>
+          <select id="purpose" autocomplete="off" aria-describedby="input-error">
+            <option value="">選択してください</option>
+            <option value="faq">FAQの構成案</option>
+            <option value="public-info">公開案内文</option>
+            <option value="social">SNS投稿案</option>
+            <option value="manual">一般手順の構成案</option>
+          </select>
+        </p>
+        <p><label for="language">出力言語</label>
+          <select id="language" autocomplete="off" aria-describedby="input-error">
+            <option value="">選択してください</option>
+            <option value="ja">日本語</option>
+            <option value="en">英語</option>
+            <option value="zh-Hant">繁体字中国語</option>
+            <option value="ko">韓国語</option>
+          </select>
+        </p>
+        <p><label for="tone">文体</label>
+          <select id="tone" autocomplete="off" aria-describedby="input-error">
+            <option value="">選択してください</option>
+            <option value="polite">丁寧</option>
+            <option value="plain">平易</option>
+            <option value="friendly">親しみやすい</option>
+          </select>
+        </p>
+        <p><label for="format">出力形式</label>
+          <select id="format" autocomplete="off" aria-describedby="input-error">
+            <option value="">選択してください</option>
+            <option value="bullets">箇条書き</option>
+            <option value="draft">下書き</option>
+            <option value="table">表形式</option>
+          </select>
+        </p>
+      </fieldset>
+      <p class="roi-actions">
+        <button id="generate" type="button" aria-describedby="input-error">生成する</button>
+        <button id="reset" type="button">リセット</button>
+      </p>
+      <p id="input-error" role="alert"></p>
+      <h2><label for="result">生成結果</label></h2>
+      <textarea id="result" rows="10" readonly aria-describedby="copy-status"></textarea>
+      <p class="roi-actions"><button id="copy" type="button" disabled>コピーする</button></p>
+      <p id="copy-status" role="status"></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>対応記事「沖縄のホテル・飲食店が『今日から』使える生成AI入門｜コピペで動くプロンプト15選」</p>
+      <p><a href="../../index.html">トップへ戻る</a></p>
+    </div>
+  </footer>
+</body>
+</html>

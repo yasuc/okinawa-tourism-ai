@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>台風対応チェックリスト | 沖縄観光事業者のための実践AI活用講座</title>
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>台風対応チェックリスト</h1>
+      <p>沖縄の観光事業者が、台風への対応状況を段階ごとに点検するためのリストです。</p>
+      <p><strong>気象庁・自治体・交通機関などの最新の公式情報と、事業者の責任者の判断を常に優先してください。</strong>避難、運航、営業再開、返金は、公式情報と事業者の対応手順に沿って責任者が判断します。</p>
+      <p>回答はブラウザー内で処理し、外部送信や永続保存は行いません。ページを開くと静的ファイルへの通常のアクセスが発生し、ブラウザーや端末の設定によって操作状態が復元される場合があります。</p>
+    </div>
+  </header>
+  <main class="container roi-page">
+    <p id="startup-message">点検表が表示されない場合は、JavaScriptの設定を確認してページを再読み込みしてください。</p>
+    <section id="checklist" class="roi-panel" aria-labelledby="checklist-title" hidden>
+      <h2 id="checklist-title">点検項目</h2>
+      <p id="input-errors" role="alert"></p>
+      <p id="critical-warning" role="status"></p>
+      <p id="phase-help">段階を切り替えると、回答はすべて「未確認」に戻ります。</p>
+      <label for="phase">台風への対応段階</label>
+      <select id="phase" aria-describedby="phase-help"></select>
+      <fieldset>
+        <legend>各項目の状態</legend>
+        <div id="questions" class="roi-grid"></div>
+      </fieldset>
+      <p class="roi-actions"><button type="button" id="reset">回答をリセット</button></p>
+    </section>
+    <section id="result" class="guidance" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">点検結果</h2>
+      <p id="result-summary"></p>
+      <ul id="result-items"></ul>
+      <p class="roi-actions"><button type="button" id="copy" disabled>点検記録をコピー</button></p>
+    </section>
+    <p id="status" role="status"></p>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>対応記事　台風対応チェックリスト</p>
+      <a href="../../index.html">ツール一覧に戻る</a>
+    </div>
+  </footer>
+</body>
+</html>
